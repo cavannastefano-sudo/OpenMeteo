@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bollettino Meteorologico — Italia e Piacenza</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16pt;
+      line-height: 1.75;
+      color: #1e293b;
+      background-color: transparent;
+      padding: 12px;
+      margin: 0;
+    }
+    .bollettino-editoriale {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      border-top: 8px solid #0284c7;
+      padding: 36px 44px;
+    }
+    .bollettino-header {
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .categoria-tag {
+      display: inline-block;
+      background-color: #0284c7;
+      color: #ffffff;
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 4px;
+    }
+    .btn-rotellina {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #0369a1;
+      padding: 0;
+    }
+    .btn-rotellina:hover { background: #e0f2fe; border-color: #0284c7; }
+    .btn-rotellina svg { width: 20px; height: 20px; }
+    .in-rotazione svg { animation: giraRotellina 0.9s linear infinite; }
+    @keyframes giraRotellina {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .bollettino-header h1 { margin: 0 0 10px 0; font-size: 28pt; line-height: 1.2; color: #0f172a; }
+    .bollettino-meta { font-size: 14pt; color: #475569; }
+    .sezione-testuale { margin-bottom: 36px; }
+    .sezione-testuale h2 { font-size: 21pt; color: #0369a1; border-bottom: 2px solid #cbd5e1; padding-bottom: 8px; margin-bottom: 18px; }
+    .sezione-testuale p { margin: 0 0 16px 0; font-size: 16pt; text-align: justify; }
+    .griglia-italia { display: flex; flex-direction: column; gap: 18px; margin-top: 20px; }
+    .area-geografica { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 22px 26px; }
+    .area-geografica h3 { margin: 0 0 10px 0; font-size: 18pt; color: #0f172a; }
+    .area-geografica p { margin: 0; font-size: 16pt; color: #334155; text-align: justify; }
+    .box-piacenza { background-color: #f8fafc; border: 1px solid #94a3b8; border-left: 7px solid #0284c7; padding: 28px 32px; border-radius: 6px; margin-bottom: 28px; }
+    .box-piacenza h2 { margin-top: 0; font-size: 22pt; color: #0f172a; }
+    .box-piacenza > p { font-size: 16pt; text-align: justify; }
+    .blocco-orario { margin-top: 24px; padding-top: 20px; border-top: 1px dashed #94a3b8; }
+    .blocco-orario:first-of-type { border-top: none; padding-top: 6px; }
+    .intestazione-fascia { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .titolo-fascia { font-weight: 700; font-size: 17.5pt; color: #0f172a; }
+    .badge-dati { font-size: 14pt; background: #e0f2fe; color: #0369a1; padding: 5px 14px; border-radius: 6px; font-weight: 700; }
+    .blocco-orario p { margin: 0; font-size: 16pt; color: #334155; text-align: justify; }
+    .riepilogo-tecnico { background: #ffffff; border: 1px solid #cbd5e1; padding: 22px 26px; border-radius: 8px; margin-top: 24px; }
+    .riepilogo-tecnico h3 { margin: 0 0 14px 0; font-size: 17.5pt; color: #0f172a; }
+    .lista-parametri { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px 22px; font-size: 15.5pt; }
+    .lista-parametri li { padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+    .bollettino-footer { margin-top: 28px; padding-top: 16px; border-top: 2px solid #cbd5e1; font-size: 13.5pt; color: #475569; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 650px) {
+      .bollettino-editoriale { padding: 20px; }
+      .bollettino-header h1 { font-size: 21pt; }
+      .sezione-testuale p, .area-geografica p, .blocco-orario p, .box-piacenza > p { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+  <article class="bollettino-editoriale">
+    <header class="bollettino-header">
+      <div class="header-top-row">
+        <span class="categoria-tag">Bollettino Meteorologico Nazionale &amp; Locale</span>
+        <button type="button" id="btn-top" class="btn-rotellina" title="Aggiorna manualmente" aria-label="Aggiorna manualmente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+      <h1>Previsioni Italia, Nord e Focus Provincia di Piacenza</h1>
+      <div class="bollettino-meta">
+        Ultimo aggiornamento: <strong id="data-aggiornamento">Caricamento...</strong> | Modelli: ECMWF / ICON / GFS
+      </div>
+    </header>
+
+    <section class="sezione-testuale">
+      <h2>🌍 Quadro Sinottico e Situazione Generale</h2>
+      <p id="testo-sinottico">Scaricamento analisi barica in corso...</p>
+    </section>
+
+    <section class="sezione-testuale">
+      <h2>🇮🇹 Evoluzione Meteorologica sul Territorio Nazionale</h2>
+      <div class="griglia-italia">
+        <div class="area-geografica">
+          <h3>🏔️ Nord Italia (Alpi, Pianura Padana e Liguria)</h3>
+          <p id="testo-nord">Caricamento dati Settentrione...</p>
+        </div>
+        <div class="area-geografica">
+          <h3>🏛️ Centro Italia e Sardegna</h3>
+          <p id="testo-centro">Caricamento dati Centro e Sardegna...</p>
+        </div>
+        <div class="area-geografica">
+          <h3>🌋 Sud Italia e Sicilia</h3>
+          <p id="testo-sud">Caricamento dati Meridione e Sicilia...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="box-piacenza" aria-label="Bollettino dettagliato per Piacenza">
+      <h2>📍 Approfondimento Locale: Piacenza e Territorio Provinciale</h2>
+      <p id="intro-piacenza">Caricamento rilevazioni locali per Piacenza...</p>
+      <div id="fasce-piacenza"></div>
+      <div class="riepilogo-tecnico">
+        <h3>📊 Sintesi Parametri Tecnici (Area Piacentina — Oggi)</h3>
+        <ul class="lista-parametri" id="parametri-piacenza">
+          <li>Caricamento parametri strumentali...</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="bollettino-footer">
+      <span>📝 Dati modellistici ECMWF / ICON — Riferimento: MeteoLive</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span>🔄 Aggiornamento automatico ogni mattina alle 07:30</span>
+        <button type="button" id="btn-bottom" class="btn-rotellina" title="Aggiorna manualmente" aria-label="Aggiorna manualmente">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </article>
+
+  <script>
+    function interpretaMeteo(c) {
+      if (c === 0) return { i: "☀️", t: "Cielo sereno o limpido", d: "ampie schiarite e ottima visibilità" };
+      if (c === 1 || c === 2) return { i: "⛅", t: "Parzialmente nuvoloso", d: "alternanza di schiarite e innocue velature" };
+      if (c === 3) return { i: "☁️", t: "Cielo molto nuvoloso o coperto", d: "nuvolosità stratificata e compatta" };
+      if (c === 45 || c === 48) return { i: "🌫️", t: "Nebbia o foschia densa", d: "riduzione della visibilità nei bassi strati e lungo i corsi d'acqua" };
+      if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return { i: "🌧️", t: "Pioggia o rovesci sparsi", d: "precipitazioni intermittenti con accumuli moderati" };
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { i: "❄️", t: "Nevicate o nevischio", d: "precipitazioni a carattere nevoso e clima rigido" };
+      if (c >= 95) return { i: "⛈️", t: "Rovesci temporaleschi", d: "instabilità marcata con raffiche di vento" };
+      return { i: "🌤️", t: "Variabile", d: "condizioni atmosferiche in evoluzione" };
+    }
+
+    function impostaRotazione(attiva) {
+      var b1 = document.getElementById("btn-top");
+      var b2 = document.getElementById("btn-bottom");
+      if (b1) b1.className = attiva ? "btn-rotellina in-rotazione" : "btn-rotellina";
+      if (b2) b2.className = attiva ? "btn-rotellina in-rotazione" : "btn-rotellina";
+    }
+
+    function getUrl(lat, lon) {
+      var proto = "https:" + "//";
+      var host = "api" + ".open-meteo" + ".com";
+      var path = "/v1/forecast?latitude=" + lat + "&longitude=" + lon;
+      var q1 = "&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl,wind_speed_10m";
+      var q2 = "&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m";
+      var q3 = "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=2";
+      return proto + host + path + q1 + q2 + q3;
+    }
+
+    function setBoldText(id, boldPart, textPart) {
+      var el = document.getElementById(id);
+      el.innerHTML = "";
+      var s = document.createElement("strong");
+      s.textContent = boldPart + " ";
+      el.appendChild(s);
