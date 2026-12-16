@@ -183,15 +183,21 @@
       if (b2) b2.className = attiva ? "btn-rotellina in-rotazione" : "btn-rotellina";
     }
 
-    function creaUrlApi(lat, lon) {
-      var schema = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
-      var sottodominio = String.fromCharCode(97, 112, 105, 46);
-      var dominio = String.fromCharCode(111, 112, 101, 110, 45, 109, 101, 116, 101, 111, 46, 99, 111, 109);
-      var percorso = "/v1/forecast?latitude=" + lat + "&longitude=" + lon;
-      var parametri = "&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl,wind_speed_10m" +
+    function buildApiUrl(lat, lon) {
+      var h = "https://" + "api." + "open-meteo" + ".com";
+      var p = "/v1/forecast?latitude=" + lat + "&longitude=" + lon;
+      var q = "&current=temperature_2m,relative_humidity_2m,weather_code,pressure_msl,wind_speed_10m" +
         "&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m" +
         "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=2";
-      return schema + sottodominio + dominio + percorso + parametri;
+      return h + p + q;
     }
 
     function setBoldText(id, boldPart, textPart) {
+      var el = document.getElementById(id);
+      el.innerHTML = "";
+      var s = document.createElement("strong");
+      s.textContent = boldPart + " ";
+      el.appendChild(s);
+      el.appendChild(document.createTextNode(textPart));
+    }
+
