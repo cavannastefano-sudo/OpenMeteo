@@ -144,6 +144,10 @@
         </div>
       </div>
       <div class="box-mari" id="testo-mari">Analisi ventilazione e stato dei mari in corso...</div>
+      <div class="riepilogo-tecnico" style="margin-top: 28px;">
+        <h3>📅 Evoluzione Generale a 3 Giorni — Italia (Nord, Centro e Sud)</h3>
+        <div id="tendenza-italia-3g">Caricamento tendenza nazionale a 3 giorni...</div>
+      </div>
     </section>
 
     <section class="box-piacenza" aria-label="Bollettino dettagliato per Piacenza">
@@ -156,6 +160,10 @@
         <ul class="lista-parametri" id="parametri-piacenza">
           <li>Caricamento parametri strumentali...</li>
         </ul>
+      </div>
+      <div class="riepilogo-tecnico" style="margin-top: 28px;">
+        <h3>📅 Evoluzione Dettagliata a 3 Giorni — Piacenza e Territorio Provinciale</h3>
+        <div id="tendenza-piacenza-3g">Caricamento tendenza piacentina a 3 giorni...</div>
       </div>
     </section>
 
@@ -216,7 +224,7 @@
       return h + "/v1/forecast?latitude=" + lat + "&longitude=" + lon +
         "&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m" +
         "&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,dew_point_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_direction_10m" +
-        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FRome&forecast_days=2";
+        "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=Europe%2FRome&forecast_days=3";
     }
 
     function aggiornaBollettino() {
@@ -250,30 +258,62 @@
           Math.round(rm.current.temperature_2m) + "°C dell'area tirrenica centrale e i " + Math.round(na.current.temperature_2m) + "°C dei settori meridionali.";
 
         document.getElementById("testo-sinottico-2").textContent =
-          "Nelle prossime 24 ore l'evoluzione atmosferica sarà governata dalla graduale modulazione del flusso in quota: mentre le pianure settentrionali continueranno a risentire dell'inversione termica e della copertura nuvolosa bassa, i settori esposti alle correnti meridionali e occidentali vedranno un progressivo ricambio d'aria con rinforzo della ventilazione sui bacini di ponente.";
+          "Nei prossimi tre giorni l'evoluzione atmosferica sarà governata dalla graduale modulazione del flusso in quota: mentre le pianure settentrionali continueranno a risentire dell'inversione termica e della copertura nuvolosa bassa, i settori esposti alle correnti meridionali e occidentali vedranno un progressivo ricambio d'aria con rinforzo della ventilazione sui bacini di ponente.";
 
         setBoldText("testo-nord-1", "Pianura Padana e Settore Alpino:",
           "Sulle regioni settentrionali lo scenario meteorologico è caratterizzato da " + mN.t.toLowerCase() + " (" + mN.d + "). " +
           "Lungo l'intera fascia pianeggiante dal Piemonte orientale fino al Veneto e all'Emilia-Romagna persiste il tipico cuscinetto umido nei bassi strati (umidità relativa al " + mi.current.relative_humidity_2m + "%), con temperatura attuale di " + Math.round(mi.current.temperature_2m) + "°C (percepita " + Math.round(mi.current.apparent_temperature) + "°C) ed estremi compresi tra una minima di " + Math.round(firstItem(mi.daily.temperature_2m_min)) + "°C e una massima di " + Math.round(firstItem(mi.daily.temperature_2m_max)) + "°C.");
 
-        setBoldText("testo-nord-2", "Ventilazione e Tendenza Domani:",
+        setBoldText("testo-nord-2", "Ventilazione e Tendenza Breve:",
           "I venti al suolo spirano deboli o moderati da " + puntiCardinali(mi.current.wind_direction_10m) + " intorno ai " + Math.round(mi.current.wind_speed_10m) + " km/h (raffiche fino a " + Math.round(firstItem(mi.daily.wind_speed_10m_max)) + " km/h). Per la giornata di domani si prevedono estremi termici compresi tra " + Math.round(secondItem(mi.daily.temperature_2m_min)) + "°C e " + Math.round(secondItem(mi.daily.temperature_2m_max)) + "°C, con probabilità di precipitazioni pari al " + firstItem(mi.daily.precipitation_probability_max) + "%.");
-
         setBoldText("testo-centro-1", "Versante Tirrenico, Dorsale Appenninica e Adriatico:",
           "Sulle regioni centrali il quadro atmosferico presenta " + mC.t.toLowerCase() + ", con " + mC.d + ". " +
           "Il clima si mantiene gradevole lungo la fascia costiera tirrenica e più frizzante nelle conche interne appenniniche, con temperatura attuale di " + Math.round(rm.current.temperature_2m) + "°C (percepita " + Math.round(rm.current.apparent_temperature) + "°C), estremi giornalieri tra " + Math.round(firstItem(rm.daily.temperature_2m_min)) + "°C e " + Math.round(firstItem(rm.daily.temperature_2m_max)) + "°C e umidità relativa attestata al " + rm.current.relative_humidity_2m + "%.");
 
-        setBoldText("testo-centro-2", "Sardegna, Venti e Proiezione 24 Ore:",
+        setBoldText("testo-centro-2", "Sardegna, Venti e Proiezione Breve:",
           "La ventilazione spira prevalente da " + puntiCardinali(rm.current.wind_direction_10m) + " con intensità intorno ai " + Math.round(rm.current.wind_speed_10m) + " km/h (raffiche massime fino a " + Math.round(firstItem(rm.daily.wind_speed_10m_max)) + " km/h). Sulle coste della Sardegna si osserva una ventilazione più vivace dai quadranti occidentali; per domani valori termici al Centro compresi tra " + Math.round(secondItem(rm.daily.temperature_2m_min)) + "°C e " + Math.round(secondItem(rm.daily.temperature_2m_max)) + "°C.");
 
         setBoldText("testo-sud-1", "Settori Peninsulari, Versante Ionico e Sicilia:",
           "Al Meridione prevalgono condizioni di " + mS.t.toLowerCase() + " (" + mS.d + "). " +
           "L'influenza delle correnti mediterranee mantiene le temperature su valori miti per il periodo, con " + Math.round(na.current.temperature_2m) + "°C attuali (percepiti " + Math.round(na.current.apparent_temperature) + "°C) ed estremi compresi tra una minima di " + Math.round(firstItem(na.daily.temperature_2m_min)) + "°C e una massima di " + Math.round(firstItem(na.daily.temperature_2m_max)) + "°C.");
 
-        setBoldText("testo-sud-2", "Umidità, Venti e Tendenza Domani:",
+        setBoldText("testo-sud-2", "Umidità, Venti e Tendenza Breve:",
           "Umidità relativa attestata al " + na.current.relative_humidity_2m + "% e ventilazione dai quadranti di " + puntiCardinali(na.current.wind_direction_10m) + " sui " + Math.round(na.current.wind_speed_10m) + " km/h (raffiche giornaliere fino a " + Math.round(firstItem(na.daily.wind_speed_10m_max)) + " km/h). Nella giornata di domani estremi termici previsti tra " + Math.round(secondItem(na.daily.temperature_2m_min)) + "°C e " + Math.round(secondItem(na.daily.temperature_2m_max)) + "°C.");
+
         setBoldText("testo-mari", "🌊 Stato dei Mari e Ventilazione Costiera:",
           "Venti generalmente deboli in Val Padana; moderati dai quadranti di " + puntiCardinali(rm.current.wind_direction_10m) + " sui bacini centrali e meridionali. Mari calmi o poco mossi sull'alto Adriatico e sottocosta; localmente mossi il Mar Ligure, il Mare di Sardegna e i settori tirrenici al largo.");
+
+        var nomiGiorni3 = ["Oggi", "Domani", "Dopodomani"];
+        var boxIta3 = document.getElementById("tendenza-italia-3g");
+        if (boxIta3) {
+          boxIta3.innerHTML = "";
+          for (var gi = 0; gi < 3; gi++) {
+            var dtIta = new Date(itemAt(mi.daily.time, gi));
+            var labelIta = dtIta.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+            labelIta = labelIta.charAt(0).toUpperCase() + labelIta.slice(1);
+            var mNi = interpretaMeteo(itemAt(mi.daily.weather_code, gi));
+            var mCi = interpretaMeteo(itemAt(rm.daily.weather_code, gi));
+            var mSi = interpretaMeteo(itemAt(na.daily.weather_code, gi));
+
+            var cardIta = document.createElement("div"); cardIta.className = "blocco-orario";
+            var headIta = document.createElement("div"); headIta.className = "intestazione-fascia";
+            var titIta = document.createElement("span"); titIta.className = "titolo-fascia";
+            titIta.textContent = "🇮🇹 " + itemAt(nomiGiorni3, gi) + " — " + labelIta;
+            headIta.appendChild(titIta); cardIta.appendChild(headIta);
+
+            var pIta = document.createElement("p");
+            pIta.textContent =
+              "Al Nord Italia si prevede " + mNi.t.toLowerCase() + " (" + mNi.d + "), con valori termici compresi tra " +
+              Math.round(itemAt(mi.daily.temperature_2m_min, gi)) + "°C e " + Math.round(itemAt(mi.daily.temperature_2m_max, gi)) +
+              "°C e probabilità di precipitazioni al " + itemAt(mi.daily.precipitation_probability_max, gi) + "%. " +
+              "Sulle regioni del Centro e sulla Sardegna prevarrà " + mCi.t.toLowerCase() + " con temperature tra " +
+              Math.round(itemAt(rm.daily.temperature_2m_min, gi)) + "°C e " + Math.round(itemAt(rm.daily.temperature_2m_max, gi)) +
+              "°C (raffiche fino a " + Math.round(itemAt(rm.daily.wind_speed_10m_max, gi)) + " km/h). " +
+              "Al Sud e sulla Sicilia atteso " + mSi.t.toLowerCase() + " (" + mSi.d + "), con clima più mite e temperature comprese tra " +
+              Math.round(itemAt(na.daily.temperature_2m_min, gi)) + "°C e " + Math.round(itemAt(na.daily.temperature_2m_max, gi)) + "°C.";
+            cardIta.appendChild(pIta); boxIta3.appendChild(cardIta);
+          }
+        }
 
         var mPc = interpretaMeteo(pc.current.weather_code);
         var dirVentoPc = puntiCardinali(pc.current.wind_direction_10m);
@@ -284,7 +324,6 @@
 
         document.getElementById("intro-piacenza-2").textContent =
           "La conformazione geografica della provincia — stretta tra l'asta fluviale del Po a nord e i rilievi dell'Appennino ligure-emiliano a sud — determina sensibili variazioni locali: mentre la fascia di pianura (da Castel San Giovanni a Caorso e Monticelli) risente maggiormente del ristagno umido e delle foschie dense, le fasce collinari e montane di Val Trebbia, Val Nure, Val d'Arda e Val Tidone godono spesso di visibilità più ampia. Di seguito l'evoluzione oraria dettagliata.";
-
         var hNow = ora.getHours();
         var steps = [hNow + 1, hNow + 4, hNow + 8, hNow + 13];
         var labels = ["Prossime Ore (Breve Termine)", "Evoluzione Successiva", "Tendenza Serale / Notturna", "Proiezione Mattino Seguente"];
@@ -350,6 +389,50 @@
           st.textContent = coppia.shift() + " ";
           li.appendChild(st); li.appendChild(document.createTextNode(coppia.shift())); ul.appendChild(li);
         }
+
+        var boxPc3 = document.getElementById("tendenza-piacenza-3g");
+        if (boxPc3) {
+          boxPc3.innerHTML = "";
+          for (var gp = 0; gp < 3; gp++) {
+            var dtPc = new Date(itemAt(pc.daily.time, gp));
+            var labelPc = dtPc.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+            labelPc = labelPc.charAt(0).toUpperCase() + labelPc.slice(1);
+
+            var mGp = interpretaMeteo(itemAt(pc.daily.weather_code, gp));
+            var tMinGp = Math.round(itemAt(pc.daily.temperature_2m_min, gp));
+            var tMaxGp = Math.round(itemAt(pc.daily.temperature_2m_max, gp));
+            var probGp = itemAt(pc.daily.precipitation_probability_max, gp);
+            var mmGp = Number(itemAt(pc.daily.precipitation_sum, gp)).toFixed(1);
+            var ventoGp = Math.round(itemAt(pc.daily.wind_speed_10m_max, gp));
+
+            var notaTerritorio = "";
+            if (probGp >= 50 || parseFloat(mmGp) >= 2.0) {
+              notaTerritorio = " Attese precipitazioni diffuse tra il capoluogo, la fascia rivierasca del Po e le valli appenniniche (Val Trebbia, Val Nure, Val d'Arda e Val Tidone), con possibile neve sui rilievi più elevati in caso di calo termico.";
+            } else if (tMinGp <= 0) {
+              notaTerritorio = " Il raffreddamento notturno e mattutino favorirà brinate e gelate in aperta campagna e nei fondovalle appenninici, accompagnate da locali foschie o banchi di nebbia lungo l'asta del Po e sulle arterie stradali (A1, A21, Via Emilia).";
+            } else {
+              notaTerritorio = " Tempo nel complesso asciutto su tutta la provincia, con alternanza tra nubi basse o foschie sulla pianura piacentina e schiarite più ampie procedendo verso la fascia collinare e montana.";
+            }
+
+            var cardPc = document.createElement("div"); cardPc.className = "blocco-orario";
+            var headPc = document.createElement("div"); headPc.className = "intestazione-fascia";
+            var titPc = document.createElement("span"); titPc.className = "titolo-fascia";
+            titPc.textContent = mGp.i + " " + itemAt(nomiGiorni3, gp) + " — " + labelPc;
+            var bdgPc = document.createElement("span"); bdgPc.className = "badge-dati";
+            bdgPc.textContent = "🌡️ Min " + tMinGp + "°C / Max " + tMaxGp + "°C  |  ☔ " + probGp + "% (" + mmGp + " mm)  |  💨 Max " + ventoGp + " km/h";
+            headPc.appendChild(titPc); headPc.appendChild(bdgPc);
+
+            var pPc = document.createElement("p");
+            pPc.textContent =
+              "Sul territorio di Piacenza e provincia è previsto " + mGp.t.toLowerCase() + ", caratterizzato da " + mGp.d +
+              ". Le temperature oscilleranno tra una minima di " + tMinGp + "°C nelle ore dell'alba e una massima di " + tMaxGp +
+              "°C nel primo pomeriggio, con probabilità di precipitazioni stimata al " + probGp + "% (accumulo giornaliero previsto " + mmGp +
+              " mm) e raffiche di vento massime fino a " + ventoGp + " km/h." + notaTerritorio;
+
+            cardPc.appendChild(headPc); cardPc.appendChild(pPc); boxPc3.appendChild(cardPc);
+          }
+        }
+
         impostaRotazione(false);
       }).catch(function(err) {
         document.getElementById("testo-sinottico-1").textContent = "Errore tecnico durante il caricamento: " + err.message;
