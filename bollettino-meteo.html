@@ -170,11 +170,15 @@
 
     <section class="sezione-testuale">
       <h2>🛰️ Satellite Visibile + Radar Precipitazioni e Mappe Sinottiche</h2>
-      <p>Immagini satellitari ad alta risoluzione (canale visibile diurno / infrarosso notturno) con radar precipitazioni e fulmini sovrapposti in tempo reale, seguite dal quadro barico europeo e dalle temperature su Piacenza.</p>
+      <p>Immagini satellitari ad alta risoluzione con radar precipitazioni sovrapposto in tempo reale (meteoblue), seguite dalle mappe modellistiche ECMWF su Italia, Europa e Piacenza.</p>
       <div class="griglia-italia">
         <div class="area-geografica" style="padding: 20px; border-left: 6px solid #0284c7;">
-          <h3>🛰️ Italia — Satellite (Modalità Visibile) + Radar Precipitazioni Live</h3>
-          <iframe id="mappa-radar" class="mappa-frame" title="Satellite Visibile e Radar Precipitazioni Italia"></iframe>
+          <h3>🛰️ Satellite Visibile + Radar Precipitazioni Live (meteoblue)</h3>
+          <iframe id="mappa-meteoblue" class="mappa-frame" style="height: 500px;" title="Satellite e Radar meteoblue"></iframe>
+        </div>
+        <div class="area-geografica" style="padding: 20px;">
+          <h3>🌧️ Italia — Nuvole, Pioggia e Neve (con Menu Livelli)</h3>
+          <iframe id="mappa-radar" class="mappa-frame" loading="lazy" title="Mappa Precipitazioni Italia"></iframe>
         </div>
         <div class="area-geografica" style="padding: 20px;">
           <h3>🌍 Europa — Pressione al Suolo (Isobare) e Circolazione Venti</h3>
@@ -248,10 +252,17 @@
     }
 
     function caricaMappeInterattive() {
+      var baseMb = String.fromCharCode(104,116,116,112,115,58,47,47,119,119,119,46,109,101,116,101,111,98,108,117,101,46,99,111,109) +
+        "/en/weather/maps/widget/piacenza_italy_3171058?windAnimation=1&gust=1&satellite=1&cloudsAndPrecipitation=1&temperature=1&sunshine=1&extremeForecastIndex=1&geoloc=fixed&tempunit=C&lengthunit=metric&windunit=km%252Fh&zoom=5&autowidth=auto&user_key=c92e3ed5ed9ca11e&embed_key=d5718c36aad14e71&sig=84b803884b5f6741644eb3a9d6a2451ff7bed8ac812c8c7267bb15b3bb1f9e52#coords=4.7/42.66/10.12&map=satellite~radar~none~none~none";
+
       var baseWindy = String.fromCharCode(104,116,116,112,115,58,47,47,101,109,98,101,100,46,119,105,110,100,121,46,99,111,109,47,101,109,98,101,100,50,46,104,116,109,108);
+
+      var fMb = document.getElementById("mappa-meteoblue");
       var fRadar = document.getElementById("mappa-radar");
       var fEu = document.getElementById("mappa-europa");
       var fPc = document.getElementById("mappa-piacenza");
+
+      if (fMb) fMb.src = baseMb;
       if (fRadar) fRadar.src = baseWindy + "?lat=42.5&lon=12.5&zoom=5&level=surface&overlay=rain&product=ecmwf&menu=true&message=true&marker=&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fEu) fEu.src = baseWindy + "?lat=48.0&lon=12.0&zoom=4&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=true&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fPc) fPc.src = baseWindy + "?lat=45.053&lon=9.693&zoom=8&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
