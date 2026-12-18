@@ -90,14 +90,14 @@
     .riepilogo-tecnico h3 { margin: 0 0 18px 0; font-size: 21.5pt; color: #0f172a; }
     .lista-parametri { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px 28px; font-size: 18.5pt; }
     .lista-parametri li { padding-bottom: 10px; border-bottom: 1px solid #e2e8f0; }
-    .mappa-frame { width: 100%; height: 430px; border: 0; border-radius: 6px; display: block; }
+    .mappa-frame { width: 100%; height: 450px; border: 0; border-radius: 6px; display: block; }
     .bollettino-footer { margin-top: 34px; padding-top: 20px; border-top: 2px solid #cbd5e1; font-size: 16pt; color: #475569; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
     @media (max-width: 650px) {
       .bollettino-editoriale { padding: 22px; }
       .bollettino-header h1 { font-size: 24pt; }
       .sezione-testuale h2, .box-piacenza h2 { font-size: 20pt; }
       .sezione-testuale p, .area-geografica p, .blocco-orario p, .box-piacenza > p, .box-mari { font-size: 18pt; text-align: left; }
-      .mappa-frame { height: 340px; }
+      .mappa-frame { height: 350px; }
     }
   </style>
 </head>
@@ -169,20 +169,20 @@
     </section>
 
     <section class="sezione-testuale">
-      <h2>🗺️ Mappe Meteorologiche Interattive (Europa, Italia e Piacenza)</h2>
-      <p>Visualizzazione modellistica interattiva ECMWF: usa la barra temporale in basso su ciascuna mappa per scorrere le ore.</p>
+      <h2>📡 Radar Precipitazioni Live e Mappe Sinottiche</h2>
+      <p>Monitoraggio radar meteorologico in tempo reale con precipitazioni visibili, seguito dal quadro sinottico europeo e dalle temperature sul territorio piacentino.</p>
       <div class="griglia-italia">
-        <div class="area-geografica" style="padding: 20px;">
-          <h3>🌍 Europa — Pressione al Suolo (Isobare) e Circolazione Venti</h3>
-          <iframe id="mappa-europa" class="mappa-frame" loading="lazy" title="Mappa Europa"></iframe>
+        <div class="area-geografica" style="padding: 20px; border-left: 6px solid #0284c7;">
+          <h3>🌧️ Radar Meteo Italia — Precipitazioni in Tempo Reale (Modalità Visibile)</h3>
+          <iframe id="mappa-radar" class="mappa-frame" title="Radar Meteo Precipitazioni Italia"></iframe>
         </div>
         <div class="area-geografica" style="padding: 20px;">
-          <h3>🇮🇹 Italia — Precipitazioni, Neve e Nuvolosità</h3>
-          <iframe id="mappa-italia" class="mappa-frame" loading="lazy" title="Mappa Italia"></iframe>
+          <h3>🌍 Europa — Pressione al Suolo (Isobare) e Circolazione Venti</h3>
+          <iframe id="mappa-europa" class="mappa-frame" loading="lazy" title="Mappa Europa Venti e Pressione"></iframe>
         </div>
         <div class="area-geografica" style="padding: 20px;">
           <h3>📍 Focus Nord Italia e Piacenza — Temperature</h3>
-          <iframe id="mappa-piacenza" class="mappa-frame" loading="lazy" title="Mappa Piacenza"></iframe>
+          <iframe id="mappa-piacenza" class="mappa-frame" loading="lazy" title="Mappa Piacenza Temperature"></iframe>
         </div>
       </div>
     </section>
@@ -249,11 +249,11 @@
 
     function caricaMappeInterattive() {
       var baseWindy = String.fromCharCode(104,116,116,112,115,58,47,47,101,109,98,101,100,46,119,105,110,100,121,46,99,111,109,47,101,109,98,101,100,50,46,104,116,109,108);
+      var fRadar = document.getElementById("mappa-radar");
       var fEu = document.getElementById("mappa-europa");
-      var fIt = document.getElementById("mappa-italia");
       var fPc = document.getElementById("mappa-piacenza");
+      if (fRadar) fRadar.src = baseWindy + "?lat=42.5&lon=12.5&zoom=5&level=surface&overlay=radar&product=radar&menu=&message=true&marker=&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fEu) fEu.src = baseWindy + "?lat=48.0&lon=12.0&zoom=4&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=true&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
-      if (fIt) fIt.src = baseWindy + "?lat=42.2&lon=12.5&zoom=5&level=surface&overlay=rain&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fPc) fPc.src = baseWindy + "?lat=45.053&lon=9.693&zoom=8&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
     }
 
