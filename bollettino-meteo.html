@@ -169,12 +169,12 @@
     </section>
 
     <section class="sezione-testuale">
-      <h2>📡 Radar Precipitazioni Live e Mappe Sinottiche</h2>
-      <p>Monitoraggio radar meteorologico in tempo reale con precipitazioni visibili, seguito dal quadro sinottico europeo e dalle temperature sul territorio piacentino.</p>
+      <h2>🛰️ Satellite Visibile + Radar Precipitazioni e Mappe Sinottiche</h2>
+      <p>Immagini satellitari ad alta risoluzione (canale visibile diurno / infrarosso notturno) con radar precipitazioni e fulmini sovrapposti in tempo reale, seguite dal quadro barico europeo e dalle temperature su Piacenza.</p>
       <div class="griglia-italia">
         <div class="area-geografica" style="padding: 20px; border-left: 6px solid #0284c7;">
-          <h3>🌧️ Radar Meteo Italia — Precipitazioni in Tempo Reale (Modalità Visibile)</h3>
-          <iframe id="mappa-radar" class="mappa-frame" title="Radar Meteo Precipitazioni Italia"></iframe>
+          <h3>🛰️ Italia — Satellite (Modalità Visibile) + Radar Precipitazioni Live</h3>
+          <iframe id="mappa-radar" class="mappa-frame" title="Satellite Visibile e Radar Precipitazioni Italia"></iframe>
         </div>
         <div class="area-geografica" style="padding: 20px;">
           <h3>🌍 Europa — Pressione al Suolo (Isobare) e Circolazione Venti</h3>
@@ -252,7 +252,7 @@
       var fRadar = document.getElementById("mappa-radar");
       var fEu = document.getElementById("mappa-europa");
       var fPc = document.getElementById("mappa-piacenza");
-      if (fRadar) fRadar.src = baseWindy + "?lat=42.5&lon=12.5&zoom=5&level=surface&overlay=radar&product=radar&menu=&message=true&marker=&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
+      if (fRadar) fRadar.src = baseWindy + "?lat=42.5&lon=12.5&zoom=5&level=surface&overlay=satellite&product=satellite&menu=&message=true&marker=&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fEu) fEu.src = baseWindy + "?lat=48.0&lon=12.0&zoom=4&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=true&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
       if (fPc) fPc.src = baseWindy + "?lat=45.053&lon=9.693&zoom=8&level=surface&overlay=temp&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&metricWind=km%2Fh&metricTemp=%C2%B0C";
     }
